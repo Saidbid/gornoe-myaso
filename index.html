@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251c">
+
+  <title>Горное мясо — свежие продукты в Архызе</title>
+  <meta name="description" content="Магазин Горное мясо в Архызе. Свежее мясо, птица, форель, полуфабрикаты и продукты для отдыха.">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-mark">ГМ</span>
+     <span class="brand-text">
+  <strong class="brand-title">ГОРНОЕ МЯСО®</strong>
+  <small>АРХЫЗ · HALAL</small>
+</span>
+    </a>
+
+    <nav class="navigation">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+   <div class="header-actions">
+  <button class="account-button" id="openAuth">
+    👤 Аккаунт
+  </button>
+
+  <button class="cart-button" id="openCart">
+    Корзина <span id="cartCount">0</span>
+  </button>
+</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">НАТУРАЛЬНЫЕ ПРОДУКТЫ · АРХЫЗ</span>
+        <h1>Вкус настоящих<br><span>горных продуктов</span></h1>
+        <p>
+          Свежее мясо, птица, форель, полуфабрикаты
+          и всё необходимое для вашего отдыха.
+        </p>
+        <a href="#catalog" class="primary-button">Перейти в каталог</a>
+        <div class="hero-note">Качество · Свежесть · Забота о покупателях</div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-label">
+          <strong>Горное мясо</strong>
+          <span>Свежесть каждый день</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="advantages">
+      <div><strong>01</strong><span>Свежие продукты</span></div>
+      <div><strong>02</strong><span>Большой ассортимент</span></div>
+      <div><strong>03</strong><span>Удобный заказ</span></div>
+      <div><strong>04</strong><span>Мы в Архызе</span></div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">НАШ АССОРТИМЕНТ</span>
+          <h2>Каталог товаров</h2>
+        </div>
+        <p>Выбирайте продукты и добавляйте их в корзину.</p>
+      </div>
+
+      <div class="catalog-tools">
+        <input id="searchInput" type="search" placeholder="Найти товар...">
+        <div class="categories" id="categories">
+          <button class="category active" data-category="all">Все товары</button>
+          <button class="category" data-category="meat">Мясо</button>
+          <button class="category" data-category="poultry">Птица</button>
+          <button class="category" data-category="fish">Рыба</button>
+          <button class="category" data-category="ready">Полуфабрикаты</button>
+          <button class="category" data-category="other">Остальное</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <div class="loading">Загружаем каталог...</div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div>
+        <span class="eyebrow">О НАШЕМ МАГАЗИНЕ</span>
+        <h2>«Горное мясо» —<br>магазин в сердце Архыза</h2>
+      </div>
+      <p>
+        Мы стараемся, чтобы каждый покупатель мог найти необходимые
+        продукты для дома, семейного ужина или отдыха в горах.
+        Для нас важны качество товаров, удобство и хорошее обслуживание.
+      </p>
+    </section>
+
+    <section class="reviews-section section" id="reviews">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">МНЕНИЕ ПОКУПАТЕЛЕЙ</span>
+          <h2>Отзывы</h2>
+        </div>
+      </div>
+
+      <form id="reviewForm" class="review-form">
+        <input id="reviewName" type="text" placeholder="Ваше имя" required maxlength="40">
+        <textarea id="reviewText" placeholder="Напишите отзыв..." required maxlength="500"></textarea>
+        <button class="primary-button" type="submit">Отправить отзыв</button>
+        <small>Отзывы публикуются после проверки администрацией.</small>
+      </form>
+
+      <div id="reviewsList" class="reviews-list"></div>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+      <span class="eyebrow">МЫ ЖДЁМ ВАС</span>
+      <h2>Заходите в гости!</h2>
+      <p>КЧР, Архыз, улица Ленина, 35</p>
+      <div class="contact-actions">
+        <a href="https://wa.me/79886060203" class="primary-button" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a href="https://t.me/meatarkhyz" class="secondary-button" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </section>
+
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="close-button" id="closeAuth">×</button>
+
+    <h2 id="authTitle">Создать аккаунт</h2>
+
+    <form id="authForm">
+      <input id="authName" type="text"
+        placeholder="Ваше имя" required>
+
+      <input id="authPhone" type="tel"
+        placeholder="Номер телефона" required>
+
+      <input id="authEmail" type="email"
+        placeholder="Электронная почта" required>
+
+      <input id="authPassword" type="password"
+        placeholder="Пароль (от 6 символов)"
+        minlength="6" required>
+
+      <button class="primary-button full-width" type="submit">
+        Зарегистрироваться
+      </button>
+    </form>
+
+    <p id="authMessage"></p>
+
+    <button id="switchAuth" type="button">
+      Уже есть аккаунт? Войти
+    </button>
+  </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <span class="brand-mark">ГМ</span>
+      <span><strong>Горное мясо®</strong><small>АРХЫЗ</small></span>
+    </div>
+    <span>© <span id="year"></span> Горное мясо. Все права защищены.</span>
+  </footer>
+
+  <!-- Корзина -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-button" id="closeCart" aria-label="Закрыть">×</button>
+      <h2>Ваша корзина</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>Итого:</span>
+        <strong id="cartTotal">0 ₽</strong>
+      </div>
+
+      <form id="orderForm">
+        <input id="customerName" type="text" placeholder="Ваше имя" required>
+        <input id="customerPhone" type="tel" placeholder="Номер телефона" required>
+        <textarea id="customerComment" placeholder="Комментарий к заказу"></textarea>
+        <button class="primary-button full-width" type="submit">Оформить заказ</button>
+      </form>
+      <small class="form-note">Заказ будет отправлен нам в WhatsApp.</small>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/notifications.js"></script>
+  <div class="newyear-garland">
+  <div class="garland-wire"></div>
+  <div class="garland-lights">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<div class="snow-container" id="snow"></div>
+</body>
+</html>
