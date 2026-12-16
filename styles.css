@@ -1817,3 +1817,10 @@ textarea:focus {
     height: 35px;
   }
 }
+.gm-photo-dots {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  justify-content: center;
+  width: max-content;
+}
