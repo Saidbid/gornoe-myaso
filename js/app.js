@@ -85,12 +85,12 @@ const products = [
     description: "Свежая баранина",
     unit: "кг",
     images: [
-  "/images/lamb/lamb-1.webp",
-  "/images/lamb/lamb-2.webp",
-  "/images/lamb/lamb-3.webp",
-  "/images/lamb/lamb-4.jpg",
-  "/images/lamb/lamb-5.webp",
-  "/images/lamb/lamb-6.webp"
+  "lamb/lamb-1.webp",
+  "lamb/lamb-2.webp",
+  "lamb/lamb-3.webp",
+  "lamb/lamb-4.jpg",
+  "lamb/lamb-5.webp",
+  "lamb/lamb-6.webp"
 ]
   },
   {
