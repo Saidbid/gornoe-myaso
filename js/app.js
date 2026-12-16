@@ -64,6 +64,7 @@ try {
 
 const photo = (id) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
+const localPhoto = (path) => new URL(path, import.meta.url).href;
 
 const products = [
   {
@@ -85,12 +86,12 @@ const products = [
     description: "Свежая баранина",
     unit: "кг",
     images: [
-  "lamb/lamb-1.webp",
-  "lamb/lamb-2.webp",
-  "lamb/lamb-3.webp",
-  "lamb/lamb-4.jpg",
-  "lamb/lamb-5.webp",
-  "lamb/lamb-6.webp"
+  localPhoto("../lamb/lamb-1.webp"),
+  localPhoto("../lamb/lamb-2.webp"),
+  localPhoto("../lamb/lamb-3.webp"),
+  localPhoto("../lamb/lamb-4.jpg"),
+  localPhoto("../lamb/lamb-5.webp"),
+  localPhoto("../lamb/lamb-6.webp")
 ]
   },
   {
@@ -100,9 +101,9 @@ const products = [
     description: "Мясная вырезка",
     unit: "кг",
     images: [
-  "images/images/vyrezka/vyrezka-1.webp",
-  "images/images/vyrezka/vyrezka-2.avif",
-  "images/images/vyrezka/vyrezka-3.webp"
+  localPhoto("../images/images/vyrezka/vyrezka-1.webp"),
+  localPhoto("../images/images/vyrezka/vyrezka-2.avif"),
+  localPhoto("../images/images/vyrezka/vyrezka-3.webp")
 ]
   },
   {
