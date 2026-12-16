@@ -85,10 +85,13 @@ const products = [
     description: "Свежая баранина",
     unit: "кг",
     images: [
-      photo("photo-1602470520998-f4a52199a3d6"),
-      photo("photo-1607623814075-e51df1bdc82f"),
-      photo("photo-1603048297172-c92544798d5a")
-    ]
+  "/images/lamb/lamb-1.jpg",
+  "/images/lamb/lamb-2.jpg",
+  "/images/lamb/lamb-3.jpg",
+  "/images/lamb/lamb-4.jpg",
+  "/images/lamb/lamb-5.jpg",
+  "/images/lamb/lamb-6.jpg"
+]
   },
   {
     id: "tenderloin",
