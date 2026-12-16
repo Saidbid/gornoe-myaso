@@ -859,7 +859,66 @@ function installDesign() {
       font-weight: 800;
       margin: 15px 0;
     }
+/* Праздничные гирлянды на карточках */
+.gm-card-garland {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 25px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+}
 
+.gm-card-garland::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-top: 2px solid #47744f;
+  border-radius: 50%;
+}
+
+.gm-card-garland i {
+  position: relative;
+  z-index: 2;
+  width: 7px;
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: #e84b42;
+  box-shadow: 0 0 8px #e84b42;
+  animation: gmGlow 1.8s infinite alternate;
+}
+
+.gm-card-garland i:nth-child(2n) {
+  background: #f5d46b;
+  box-shadow: 0 0 9px #f5d46b;
+}
+
+.gm-card-garland i:nth-child(3n) {
+  background: #65c878;
+  box-shadow: 0 0 9px #65c878;
+}
+
+.gm-card-garland i:nth-child(4n) {
+  animation-delay: .7s;
+}
+
+.product-image {
+  touch-action: pan-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-card-garland i {
+    animation: none;
+  }
+}
     @media(max-width:600px) {
       .product-image { height: 190px !important; }
       .gm-header-garland { right: 5px; transform: scale(.8); }
@@ -1158,7 +1217,10 @@ function renderProducts() {
     return `
       <article class="product-card">
         <div class="product-image">
-          <div class="gm-card-snow"></div>
+         <div class="gm-card-garland" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i>
+</div>
 
           <div class="gm-photo-track">
             <img
@@ -1226,6 +1288,54 @@ function renderProducts() {
 
 searchInput?.addEventListener("input", renderProducts);
 
+let slideLoadTokens = {};
+
+function setProductSlide(id, index) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  const card = [...productsGrid.querySelectorAll(".product-card")]
+    .find(el =>
+      el.querySelector("[data-photo-next]")?.dataset.photoNext === id
+    );
+
+  if (!card) return;
+
+  const images = product.images || [];
+  if (!images.length) return;
+
+  index = (index + images.length) % images.length;
+  activeSlides[id] = index;
+
+  card.querySelectorAll(".gm-photo-dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === index);
+  });
+
+  const img = card.querySelector(".gm-photo-track img");
+  if (!img) return;
+
+  const token = (slideLoadTokens[id] || 0) + 1;
+  slideLoadTokens[id] = token;
+
+  const preload = new Image();
+
+  preload.onload = () => {
+    if (slideLoadTokens[id] !== token) return;
+
+    img.src = preload.src;
+    img.alt = product.name;
+    img.style.opacity = "1";
+  };
+
+  preload.onerror = () => {
+    if (slideLoadTokens[id] === token) {
+      console.warn("Не удалось загрузить фото:", images[index]);
+    }
+  };
+
+  preload.src = images[index];
+}
+
 productsGrid?.addEventListener("click", event => {
   const prev = event.target.closest("[data-photo-prev]");
   const next = event.target.closest("[data-photo-next]");
@@ -1240,19 +1350,61 @@ productsGrid?.addEventListener("click", event => {
     const product = products.find(item => item.id === id);
     if (!product) return;
 
-    const length = product.images.length;
     let index = activeSlides[id] || 0;
 
-    if (prev) index = (index - 1 + length) % length;
-    if (next) index = (index + 1) % length;
+    if (prev) index--;
+    if (next) index++;
     if (dot) index = Number(dot.dataset.index);
 
-    activeSlides[id] = index;
-    renderProducts();
+    setProductSlide(id, index);
     return;
   }
 
   if (add) addToCart(add.dataset.add);
+});
+
+/* Перелистывание фотографий свайпом на телефоне */
+let galleryTouch = null;
+
+productsGrid?.addEventListener("touchstart", event => {
+  const area = event.target.closest(".product-image");
+  if (!area) return;
+
+  const touch = event.changedTouches[0];
+
+  galleryTouch = {
+    x: touch.clientX,
+    y: touch.clientY,
+    area
+  };
+}, { passive: true });
+
+productsGrid?.addEventListener("touchend", event => {
+  if (!galleryTouch) return;
+
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - galleryTouch.x;
+  const dy = touch.clientY - galleryTouch.y;
+  const area = galleryTouch.area;
+
+  galleryTouch = null;
+
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) {
+    return;
+  }
+
+  const next = area.querySelector("[data-photo-next]");
+  const prev = area.querySelector("[data-photo-prev]");
+  const id = next?.dataset.photoNext || prev?.dataset.photoPrev;
+
+  if (!id) return;
+
+  const current = activeSlides[id] || 0;
+  setProductSlide(id, current + (dx < 0 ? 1 : -1));
+});
+
+productsGrid?.addEventListener("touchcancel", () => {
+  galleryTouch = null;
 });
 
 /* =========================================
