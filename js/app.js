@@ -100,9 +100,10 @@ const products = [
     description: "Мясная вырезка",
     unit: "кг",
     images: [
-      photo("photo-1607623814075-e51df1bdc82f"),
-      photo("photo-1603048297172-c92544798d5a")
-    ]
+  "images/vyrezka/vyrezka-1.webp",
+  "images/vyrezka/vyrezka-2.avif",
+  "images/vyrezka/vyrezka-3.webp"
+]
   },
   {
     id: "minced",
