@@ -1699,3 +1699,121 @@ textarea:focus {
   font-weight: 900;
   border: 1px solid #d5ad4e;
 }
+
+/* =====================================
+   GORNOE MYASO — PREMIUM PRODUCT GALLERY
+===================================== */
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #e4e6dc;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(23, 37, 28, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 17px 38px rgba(23, 37, 28, .15);
+}
+
+/* Область фотографии */
+.product-image {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #e8e8e0;
+  border-radius: 0;
+}
+
+/* Сами фотографии */
+.product-image img,
+.gm-photo-track img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  transition: transform .45s ease, opacity .3s ease;
+}
+
+.product-card:hover .product-image img,
+.product-card:hover .gm-photo-track img {
+  transform: scale(1.045);
+}
+
+/* Стрелки галереи */
+.gm-photo-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: rgba(18, 37, 26, .78);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  backdrop-filter: blur(7px);
+  transition: .2s ease;
+}
+
+.gm-photo-arrow:hover {
+  background: #a9362d;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.gm-photo-prev {
+  left: 12px;
+}
+
+.gm-photo-next {
+  right: 12px;
+}
+
+/* Точки фотографий */
+.gm-photo-dots {
+  position: absolute;
+  z-index: 5;
+  bottom: 13px;
+  left: 50%;
+  display: flex;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+.gm-photo-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.65);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.gm-photo-dot.active {
+  width: 21px;
+  border-radius: 10px;
+  background: #f5d46b;
+}
+
+/* Телефоны */
+@media (max-width: 560px) {
+  .product-image {
+    height: 250px;
+  }
+
+  .gm-photo-arrow {
+    width: 35px;
+    height: 35px;
+  }
+}
