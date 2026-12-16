@@ -85,13 +85,13 @@ const products = [
     category: "Мясо",
     description: "Свежая баранина",
     unit: "кг",
-    images: [
-  localPhoto("../lamb/lamb-1.webp"),
-  localPhoto("../lamb/lamb-2.webp"),
-  localPhoto("../lamb/lamb-3.webp"),
-  localPhoto("../lamb/lamb-4.jpg"),
-  localPhoto("../lamb/lamb-5.webp"),
-  localPhoto("../lamb/lamb-6.webp")
+   images: [
+  localPhoto("../images/lamb/lamb-1.webp"),
+  localPhoto("../images/lamb/lamb-2.webp"),
+  localPhoto("../images/lamb/lamb-3.webp"),
+  localPhoto("../images/lamb/lamb-4.jpg"),
+  localPhoto("../images/lamb/lamb-5.webp"),
+  localPhoto("../images/lamb/lamb-6.webp")
 ]
   },
   {
