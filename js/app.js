@@ -100,9 +100,9 @@ const products = [
     description: "Мясная вырезка",
     unit: "кг",
     images: [
-  "images/vyrezka/vyrezka-1.webp",
-  "images/vyrezka/vyrezka-2.avif",
-  "images/vyrezka/vyrezka-3.webp"
+  "images/images/vyrezka/vyrezka-1.webp",
+  "images/images/vyrezka/vyrezka-2.avif",
+  "images/images/vyrezka/vyrezka-3.webp"
 ]
   },
   {
