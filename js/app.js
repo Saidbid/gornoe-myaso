@@ -602,15 +602,20 @@ function installDesign() {
     .gm-photo-next { right: 9px; }
 
     .gm-photo-dots {
-      position: absolute;
-      bottom: 11px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      z-index: 3;
-    }
+  position: absolute !important;
+  bottom: 11px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: max-content;
+  gap: 7px;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+}
 
     .gm-photo-dot {
       width: 7px;
