@@ -2069,6 +2069,7 @@ async function loadOrderHistory() {
    ОФОРМЛЕНИЕ ЗАКАЗА
 ========================================= */
 
+
 async function submitOrder(event) {
   event.preventDefault();
 
@@ -2101,6 +2102,88 @@ async function submitOrder(event) {
     return;
   }
 
+  const whatsappText = [
+    "Здравствуйте! Хочу оформить заказ в магазине «Горное мясо».",
+    "",
+    `Имя: ${name}`,
+    `Телефон: ${phone}`,
+    "",
+    ...cart.map(item =>
+      `${item.name}: ${item.quantity} ${item.unit} — цена по запросу`
+    ),
+    "",
+    "Стоимость уточняется у магазина.",
+    comment ? `Комментарий: ${comment}` : ""
+  ].filter(Boolean).join("\n");
+
+  const number = String(
+    WHATSAPP_NUMBER || "79886060203"
+  ).replace(/\D/g, "");
+
+  const whatsappLink =
+    `https://wa.me/${number}?text=${encodeURIComponent(whatsappText)}`;
+
+  // Открываем вкладку сразу при нажатии,
+  // чтобы браузер не заблокировал переход.
+  const whatsappWindow = window.open("about:blank", "_blank");
+
+  // Создаём блок WhatsApp и Telegram
+  let contacts = $("#orderContactOptions");
+
+  if (!contacts && orderForm) {
+    contacts = document.createElement("div");
+    contacts.id = "orderContactOptions";
+
+    Object.assign(contacts.style, {
+      marginTop: "18px",
+      padding: "17px",
+      borderRadius: "15px",
+      background: "#f0f4ee",
+      border: "1px solid #dce5d8",
+      textAlign: "center"
+    });
+
+    orderForm.appendChild(contacts);
+  }
+
+  if (contacts) {
+    contacts.innerHTML = `
+      <p style="font-weight:800;color:#203b2a;margin:0 0 12px">
+        Если WhatsApp не открылся:
+      </p>
+
+      <a id="manualWhatsAppLink"
+        class="gm-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="margin-top:0">
+        <span>Открыть WhatsApp с заказом</span>
+      </a>
+
+      <p style="margin:17px 0 8px;color:#59645b">
+        Нет WhatsApp? Напишите нам в Telegram:
+      </p>
+
+      <a href="https://t.me/meatarkhyz"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="
+          display:block;
+          padding:13px;
+          border-radius:12px;
+          background:#2589c9;
+          color:white;
+          text-decoration:none;
+          font-weight:800;
+        ">
+        Telegram: @meatarkhyz
+      </a>
+    `;
+
+    const manualLink = $("#manualWhatsAppLink");
+    if (manualLink) manualLink.href = whatsappLink;
+  }
+
   const order = {
     userId: currentUser.uid,
     customerEmail: currentUser.email || "",
@@ -2122,48 +2205,15 @@ async function submitOrder(event) {
     createdAt: window.firebaseModules.serverTimestamp()
   };
 
-  const whatsappText = [
-    "Здравствуйте! Хочу оформить заказ в магазине «Горное мясо».",
-    "",
-    `Имя: ${name}`,
-    `Телефон: ${phone}`,
-    "",
-    ...cart.map(item =>
-      `${item.name}: ${item.quantity} ${item.unit} — цена по запросу`
-    ),
-    "",
-    "Стоимость уточняется у магазина.",
-    comment ? `Комментарий: ${comment}` : ""
-  ].filter(Boolean).join("\n");
-
   try {
     const { collection, addDoc } = window.firebaseModules;
 
+    // Сохраняем заказ
     await addDoc(collection(db, "orders"), order);
 
-    const number = String(
-      WHATSAPP_NUMBER || "79886060203"
-    ).replace(/\D/g, "");
-
-    const whatsappLink =
-      `https://wa.me/${number}?text=${encodeURIComponent(whatsappText)}`;
-
-    let link = $("#whatsappOrderLink");
-
-    if (!link && orderForm) {
-      link = document.createElement("a");
-      link.id = "whatsappOrderLink";
-      link.className = "gm-whatsapp";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Отправить заказ в WhatsApp";
-
-      orderForm.appendChild(link);
-    }
-
-    if (link) {
-      link.href = whatsappLink;
-      link.style.display = "inline-flex";
+    // Переводим уже открытую вкладку в WhatsApp
+    if (whatsappWindow && !whatsappWindow.closed) {
+      whatsappWindow.location.href = whatsappLink;
     }
 
     cart = [];
@@ -2176,13 +2226,19 @@ async function submitOrder(event) {
 
     await loadOrderHistory();
 
-    showToast("Заказ сохранён! Теперь отправьте его в WhatsApp.");
+    showToast("Заказ оформлен! Если WhatsApp не открылся, используйте Telegram ниже.");
 
   } catch (error) {
     console.error("Заказ:", error);
+
+    if (whatsappWindow && !whatsappWindow.closed) {
+      whatsappWindow.close();
+    }
+
     showToast("Не удалось сохранить заказ. Попробуйте ещё раз.");
   }
 }
+
 
 orderForm?.addEventListener("submit", submitOrder);
 
