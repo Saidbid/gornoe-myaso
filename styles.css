@@ -2192,3 +2192,45 @@ textarea:focus {
     transition-duration: .01ms !important;
   }
 }
+
+/* 🎄 КОНТРАСТНЫЕ ПОЛЯ ОФОРМЛЕНИЯ ЗАКАЗА */
+
+#cartModal #orderForm input,
+#cartModal #orderForm textarea {
+  background: #fffaf0 !important;
+  color: #203b2a !important;
+  border: 1px solid #d8b66d !important;
+  border-radius: 13px !important;
+  font-weight: 600;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.04);
+}
+
+#cartModal #orderForm input::placeholder,
+#cartModal #orderForm textarea::placeholder {
+  color: #777b69 !important;
+  opacity: 1;
+}
+
+#cartModal #orderForm input:focus,
+#cartModal #orderForm textarea:focus {
+  background: #ffffff !important;
+  border-color: #e8bd59 !important;
+  box-shadow: 0 0 0 3px rgba(232,189,89,.2) !important;
+}
+
+/* Контрастный блок оформления */
+#cartModal #orderForm {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid rgba(232,195,112,.65);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8efd9, #e9dfc4);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+
+/* Кнопка */
+#cartModal #orderForm button {
+  background: linear-gradient(135deg, #a9362d, #76221e) !important;
+  color: #fff7e5 !important;
+}
+
