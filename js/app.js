@@ -118,8 +118,10 @@ images: [
     description: "Свежий фарш",
     unit: "кг",
     images: [
-       localPhoto("../images/farsh/farsh-1.webp"),
-      localPhoto("../images/farsh/farsh-2.webp")
+      localPhoto("../images/pecen/pecen-1.webp"),
+       localPhoto("../images/pecen/pecen-2.webp"),
+       localPhoto("../images/pecen/pecen-3.webp"),
+       localPhoto("../images/pecen/pecen-4.webp")
     ]
   },
   {
