@@ -72,17 +72,17 @@ const localPhoto = path => new URL(path, import.meta.url).href;
 
 const products = [
   {
-    id: "beef",
-    name: "Говядина",
-    category: "Мясо",
-    description: "Свежая говядина",
-    unit: "кг",
-    images: [
-      "../images/beef-1.webp",
-"../images/beef/beef-2.webp",
-"../images/beef/beef-3.webp",
-"../images/beef/beef-4.webp"
-    ]
+   id: "beef",
+name: "Говядина",
+category: "Мясо",
+description: "Свежая говядина",
+unit: "кг",
+images: [
+  "../images/beef/beef-1.webp",
+  "../images/beef/beef-2.webp",
+  "../images/beef/beef-3.webp",
+  "../images/beef/beef-4.webp"
+]
   },
   {
     id: "lamb",
