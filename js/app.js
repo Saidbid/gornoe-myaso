@@ -154,11 +154,10 @@ images: [
     description: "Свежая курица",
     unit: "кг",
     images: [
-      localPhoto("../images/kur/kur-1.webp")  
-      localPhoto("../images/kur/kur-2.webp")
-      localPhoto("../images/kur/kur-3.webp")
+     localPhoto("../images/kur/kur-1.webp"),
+      localPhoto("../images/kur/kur-2.webp"),
+      localPhoto("../images/kur/kur-3.webp"),
       localPhoto("../images/kur/kur-4.webp")
-      
     ]
   },
   {
