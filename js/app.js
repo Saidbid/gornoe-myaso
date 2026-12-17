@@ -929,6 +929,55 @@ function installDesign() {
       }
       .gm-modal-card { padding: 17px; }
     }
+    /* Плавающая корзина */
+#openCart {
+  display: none !important;
+}
+
+#gmFloatingCart {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 21px;
+  border: 1px solid #e4c779;
+  border-radius: 18px;
+  color: #f5df9e;
+  background: linear-gradient(145deg, #294b35, #142319);
+  box-shadow: 0 9px 28px rgba(0,0,0,.28);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#gmFloatingCart svg {
+  width: 25px;
+  height: 25px;
+  stroke: #e4c779;
+}
+
+#gmFloatingCart .gm-cart-count {
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: #a9362d;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  #gmFloatingCart {
+    right: 15px;
+    bottom: 18px;
+  }
+}
   `;
 
   document.head.appendChild(style);
@@ -1436,6 +1485,32 @@ function addToCart(productId) {
 }
 
 function renderCart() {
+  function installFloatingCart() {
+  if ($("#gmFloatingCart")) return;
+
+  const button = document.createElement("button");
+  button.id = "gmFloatingCart";
+  button.type = "button";
+
+  button.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="19" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span>Корзина</span>
+    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
+  `;
+
+  button.addEventListener("click", () => {
+    renderCart();
+    openModal(cartModal);
+  });
+
+  document.body.appendChild(button);
+}
   if (!cartItemsElement) return;
 
   if (!cart.length) {
@@ -1491,6 +1566,12 @@ function renderCart() {
   const counter = $("#cartCount");
 
   if (counter) {
+    const floatingCount = $("#gmFloatingCartCount");
+
+if (floatingCount) {
+  floatingCount.textContent = count;
+  floatingCount.style.display = cart.length ? "inline-flex" : "none";
+}
     counter.textContent = count;
     counter.style.display = cart.length ? "inline-flex" : "none";
   }
@@ -2059,6 +2140,7 @@ function createSnow() {
 async function startApp() {
   installDesign();
   installHeaderDesign();
+  installFloatingCart();
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
