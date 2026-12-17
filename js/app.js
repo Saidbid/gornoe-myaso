@@ -101,7 +101,7 @@ images: [
   },
   {
     id: "tenderloin",
-    name: "Вырезка",
+    name: "Вырезка (Говядина)",
     category: "Мясо",
     description: "Мясная вырезка",
     unit: "кг",
@@ -118,8 +118,8 @@ images: [
     description: "Свежий фарш",
     unit: "кг",
     images: [
-      photo("photo-1603048297172-c92544798d5a"),
-      photo("photo-1607623814075-e51df1bdc82f")
+       localPhoto("../images/farsh/farsh-1.webp"),
+      localPhoto("../images/farsh/farsh-2.webp")
     ]
   },
   {
