@@ -79,9 +79,9 @@ const products = [
     unit: "кг",
     images: [
       "../images/beef-1.webp",
-"../images/beef-2.webp",
-"../images/beef-3.webp",
-"../images/beef-4.webp"
+"../images/beef/beef-2.webp",
+"../images/beef/beef-3.webp",
+"../images/beef/beef-4.webp"
     ]
   },
   {
