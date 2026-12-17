@@ -1491,6 +1491,24 @@ function renderCart() {
   const button = document.createElement("button");
   button.id = "gmFloatingCart";
   button.type = "button";
+  button.innerHTML = `
+    <span>🛒 Корзина</span>
+    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
+  `;
+
+  button.addEventListener("click", () => {
+    renderCart();
+    openModal(cartModal);
+  });
+
+  document.body.appendChild(button);
+}
+  function installFloatingCart() {
+  if ($("#gmFloatingCart")) return;
+
+  const button = document.createElement("button");
+  button.id = "gmFloatingCart";
+  button.type = "button";
 
   button.innerHTML = `
     <svg viewBox="0 0 24 24" fill="none"
