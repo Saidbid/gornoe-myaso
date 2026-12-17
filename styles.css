@@ -1824,3 +1824,371 @@ textarea:focus {
   justify-content: center;
   width: max-content;
 }
+
+/* =========================================
+   🎄 GORNOE MYASO — PREMIUM CHRISTMAS CART
+========================================= */
+
+/* Затемнение фона */
+#cartModal {
+  padding: 14px !important;
+  background: rgba(5, 17, 10, .82) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Главное окно */
+#cartModal .modal-card {
+  position: relative;
+  isolation: isolate;
+  width: min(590px, 96vw) !important;
+  max-width: 590px !important;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 30px !important;
+  color: #f9f1dc;
+  border: 1px solid rgba(226, 190, 104, .75);
+  border-radius: 25px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(218, 180, 91, .16), transparent 42%),
+    linear-gradient(155deg, #193c29, #0d2418 75%);
+  box-shadow:
+    0 25px 90px rgba(0,0,0,.55),
+    inset 0 0 35px rgba(226,190,104,.045);
+}
+
+/* Верхняя праздничная надпись */
+#cartModal .modal-card::before {
+  content: "✦  ❄  ПРАЗДНИЧНАЯ КОРЗИНА  ❄  ✦";
+  display: block;
+  padding: 4px 35px 20px;
+  color: #f3d58c;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 13px rgba(243,213,140,.45);
+}
+
+/* Декоративная нижняя линия заголовка */
+#cartModal .modal-card h2 {
+  position: relative;
+  margin-bottom: 25px;
+  padding-bottom: 17px;
+  color: #ffe5a5;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+#cartModal .modal-card h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9b45f, transparent);
+}
+
+/* Кнопка закрытия */
+#cartModal .close-button {
+  top: 17px;
+  right: 19px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(235,205,137,.4);
+  border-radius: 11px;
+  background: rgba(255,255,255,.07);
+  color: #ffe5a5;
+  font-size: 25px;
+  transition: .2s;
+}
+
+#cartModal .close-button:hover {
+  background: #a9362d;
+  transform: rotate(90deg);
+}
+
+/* Список товаров */
+#cartModal #cartItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Карточка товара */
+#cartModal .cart-item,
+#cartModal .cart-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px auto 34px;
+  align-items: center;
+  gap: 11px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(222,190,119,.3);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+  box-shadow: 0 5px 17px rgba(0,0,0,.13);
+  transition: .25s ease;
+}
+
+#cartModal .cart-item::before {
+  content: "✦";
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: rgba(239,205,127,.45);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+#cartModal .cart-item:hover {
+  border-color: rgba(239,205,127,.75);
+  background: rgba(255,255,255,.12);
+  transform: translateY(-2px);
+}
+
+/* Название товара */
+#cartModal .cart-item-info strong {
+  color: #fff0c8;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#cartModal .cart-item-info small {
+  margin-top: 5px;
+  color: #bdcdbd;
+  font-size: 11px;
+}
+
+/* Количество */
+#cartModal .cart-quantity {
+  width: 82px;
+  padding: 10px 7px;
+  border: 1px solid #b99a58;
+  border-radius: 10px;
+  outline: none;
+  background: #fdf8e9;
+  color: #193b28;
+  text-align: center;
+  font-weight: 900;
+}
+
+#cartModal .cart-quantity:focus {
+  border-color: #ffe5a5;
+  box-shadow: 0 0 0 3px rgba(226,190,104,.2);
+}
+
+/* Цена товара */
+#cartModal .cart-item > strong {
+  color: #f4d58c;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Удаление */
+#cartModal .remove-button,
+#cartModal .cart-item button[data-remove] {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,140,130,.35);
+  border-radius: 10px;
+  background: rgba(169,54,45,.2);
+  color: #ffaaa1;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#cartModal .remove-button:hover,
+#cartModal .cart-item button[data-remove]:hover {
+  background: #a9362d;
+  color: white;
+  transform: scale(1.08);
+}
+
+/* Итого */
+#cartModal .cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0;
+  padding: 19px;
+  border: 1px solid rgba(225,190,111,.65);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #f8e6b5, #d9b66d);
+  box-shadow: 0 7px 22px rgba(0,0,0,.17);
+}
+
+#cartModal .cart-total span {
+  color: #4a391c;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+#cartModal .cart-total strong,
+#cartModal #cartTotal {
+  margin: 0;
+  color: #193b28;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+/* Форма заказа */
+#cartModal #orderForm {
+  display: grid;
+  gap: 11px;
+  margin-top: 10px;
+}
+
+#cartModal #orderForm input,
+#cartModal #orderForm textarea {
+  width: 100%;
+  min-height: 49px;
+  margin: 0;
+  padding: 14px 15px;
+  border: 1px solid rgba(224,195,132,.35);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255,255,255,.09);
+  color: white;
+  font-size: 14px;
+  transition: .2s;
+}
+
+#cartModal #orderForm input::placeholder,
+#cartModal #orderForm textarea::placeholder {
+  color: #c1cfbf;
+}
+
+#cartModal #orderForm input:focus,
+#cartModal #orderForm textarea:focus {
+  border-color: #e8c879;
+  background: rgba(255,255,255,.13);
+  box-shadow: 0 0 0 3px rgba(232,200,121,.12);
+}
+
+#cartModal #orderForm textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+/* Кнопка оформления */
+#cartModal #orderForm button {
+  min-height: 56px;
+  margin-top: 5px;
+  border: 1px solid #f1d58d;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #b83b35, #85251f);
+  color: #fff4d8;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  box-shadow: 0 7px 20px rgba(0,0,0,.2);
+  transition: .25s ease;
+}
+
+#cartModal #orderForm button::before {
+  content: "🎁 ";
+}
+
+#cartModal #orderForm button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(110deg, #d14b40, #9b2923);
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+/* Подпись под формой */
+#cartModal .form-note {
+  display: block;
+  margin-top: 14px;
+  color: #bdcdbd;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 11px;
+}
+
+/* Пустая корзина */
+#cartModal #cartItems:empty::before {
+  content: "❄  Ваша корзина пока пуста  ❄";
+  display: block;
+  padding: 35px 15px;
+  border: 1px dashed rgba(225,190,111,.5);
+  border-radius: 15px;
+  color: #f3dfb2;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Полоса прокрутки */
+#cartModal .modal-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+#cartModal .modal-card::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #b99a58;
+}
+
+/* Телефоны */
+@media (max-width: 560px) {
+  #cartModal {
+    padding: 9px !important;
+  }
+
+  #cartModal .modal-card {
+    width: 100% !important;
+    max-height: 94vh;
+    padding: 21px 15px !important;
+    border-radius: 20px !important;
+  }
+
+  #cartModal .modal-card::before {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    padding-bottom: 17px;
+  }
+
+  #cartModal .modal-card h2 {
+    font-size: 23px;
+  }
+
+  #cartModal .cart-item,
+  #cartModal .cart-row {
+    grid-template-columns: minmax(0, 1fr) 65px 30px;
+    gap: 8px;
+    padding: 13px 10px;
+  }
+
+  #cartModal .cart-item > strong {
+    grid-column: 1;
+    font-size: 12px;
+  }
+
+  #cartModal .cart-quantity {
+    width: 65px;
+    padding: 9px 4px;
+  }
+
+  #cartModal .cart-total {
+    padding: 15px;
+  }
+
+  #cartModal .cart-total strong,
+  #cartModal #cartTotal {
+    font-size: 20px;
+  }
+}
+
+/* Уменьшение анимации по настройкам устройства */
+@media (prefers-reduced-motion: reduce) {
+  #cartModal * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
