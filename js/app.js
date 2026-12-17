@@ -78,10 +78,10 @@ category: "Мясо",
 description: "Свежая говядина",
 unit: "кг",
 images: [
-  "../images/beef/beef-1.webp",
-  "../images/beef/beef-2.webp",
-  "../images/beef/beef-3.webp",
-  "../images/beef/beef-4.webp"
+  localPhoto("../images/beef/beef-1.webp"),
+  localPhoto("../images/beef/beef-2.webp"),
+  localPhoto("../images/beef/beef-3.webp"),
+  localPhoto("../images/beef/beef-4.webp")
 ]
   },
   {
