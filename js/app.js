@@ -78,9 +78,10 @@ const products = [
     description: "Свежая говядина",
     unit: "кг",
     images: [
-      photo("photo-1607623814075-e51df1bdc82f"),
-      photo("photo-1602470520998-f4a52199a3d6"),
-      photo("photo-1603048297172-c92544798d5a")
+      "../images/beef/beef-1.webp",
+"../images/beef/beef-2.webp",
+"../images/beef/beef-3.webp",
+"../images/beef/beef-4.webp"
     ]
   },
   {
