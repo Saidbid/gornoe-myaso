@@ -1484,9 +1484,35 @@ function addToCart(productId) {
   showToast(`${product.name} добавлен в корзину`);
 }
 
-function renderCart() {
+
+function installFloatingCart() {
+  if ($("#gmFloatingCart")) return;
+
+  const button = document.createElement("button");
+  button.id = "gmFloatingCart";
+  button.type = "button";
+
+  button.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="19" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span>Корзина</span>
+    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
+  `;
+
+  button.addEventListener("click", () => {
+    renderCart();
+    openModal(cartModal);
+  });
+
   document.body.appendChild(button);
 }
+
+function renderCart() {
   if (!cartItemsElement) return;
 
   if (!cart.length) {
@@ -1497,6 +1523,61 @@ function renderCart() {
       </div>
     `;
   } else {
+    cartItemsElement.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${escapeHTML(item.name)}</strong>
+          <small style="display:block;color:#987b42">
+            Цена по запросу
+          </small>
+        </div>
+
+        <input
+          class="cart-quantity"
+          type="number"
+          min="0.1"
+          step="0.1"
+          value="${Number(item.quantity) || 1}"
+          data-quantity="${escapeHTML(item.id)}"
+          aria-label="Количество">
+
+        <strong style="font-size:12px;color:#987b42">
+          Уточняется
+        </strong>
+
+        <button
+          type="button"
+          class="remove-button"
+          data-remove="${escapeHTML(item.id)}"
+          aria-label="Удалить товар">×</button>
+      </div>
+    `).join("");
+  }
+
+  if (cartTotalElement) {
+    cartTotalElement.textContent = cart.length
+      ? "Цена по запросу"
+      : "0 ₽";
+  }
+
+  const count = cart.reduce(
+    (sum, item) => sum + Number(item.quantity || 0),
+    0
+  );
+
+  const counter = $("#cartCount");
+  if (counter) {
+    counter.textContent = count;
+    counter.style.display = cart.length ? "inline-flex" : "none";
+  }
+
+  const floatingCount = $("#gmFloatingCartCount");
+  if (floatingCount) {
+    floatingCount.textContent = count;
+    floatingCount.style.display = cart.length ? "inline-flex" : "none";
+  }
+}
+
     cartItemsElement.innerHTML = cart.map(item => `
       <div class="cart-item">
         <div class="cart-item-info">
