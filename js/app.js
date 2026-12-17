@@ -118,10 +118,8 @@ images: [
     description: "Свежий фарш",
     unit: "кг",
     images: [
-      localPhoto("../images/pecen/pecen-1.webp"),
-       localPhoto("../images/pecen/pecen-2.webp"),
-       localPhoto("../images/pecen/pecen-3.webp"),
-       localPhoto("../images/pecen/pecen-4.webp")
+     localPhoto("../images/farsh/farsh-1.webp"),
+      localPhoto("../images/farsh/farsh-2.webp")
     ]
   },
   {
@@ -131,8 +129,10 @@ images: [
     description: "Свежая печень",
     unit: "кг",
     images: [
-      photo("photo-1602470520998-f4a52199a3d6"),
-      photo("photo-1607623814075-e51df1bdc82f")
+      localPhoto("../images/pecen/pecen-1.webp"),
+       localPhoto("../images/pecen/pecen-2.webp"),
+       localPhoto("../images/pecen/pecen-3.webp"),
+       localPhoto("../images/pecen/pecen-4.webp")
     ]
   },
   {
