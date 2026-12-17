@@ -154,8 +154,11 @@ images: [
     description: "Свежая курица",
     unit: "кг",
     images: [
-      photo("photo-1604503468506-a8da13d82791"),
-      photo("photo-1587593810167-a84920ea0781")
+      localPhoto("../images/kur/kur-1.webp")  
+      localPhoto("../images/kur/kur-2.webp")
+      localPhoto("../images/kur/kur-3.webp")
+      localPhoto("../images/kur/kur-4.webp")
+      
     ]
   },
   {
