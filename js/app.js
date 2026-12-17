@@ -142,8 +142,9 @@ images: [
     description: "Печень в жировой сетке",
     unit: "кг",
     images: [
-      photo("photo-1602470520998-f4a52199a3d6"),
-      photo("photo-1603048297172-c92544798d5a")
+      localPhoto("../images/pecensetke/pecensetke-1.jpg"),
+      localPhoto("../images/pecensetke/pecensetke-2.webp"),
+      localPhoto("../images/pecensetke/pecensetke-3.jpg")
     ]
   },
   {
