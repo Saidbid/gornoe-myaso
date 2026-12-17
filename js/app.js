@@ -293,17 +293,6 @@ images: [
     ]
   },
   {
-    id: "marinade",
-    name: "Маринады",
-    category: "Соусы и специи",
-    description: "Маринады для мяса",
-    unit: "шт.",
-    images: [
-      photo("photo-1472476443507-c7a5948772fc"),
-      photo("photo-1596040033229-a9821ebd058d")
-    ]
-  },
-  {
     id: "jam",
     name: "Варенье",
     category: "Бакалея",
