@@ -1512,6 +1512,7 @@ function installFloatingCart() {
   document.body.appendChild(button);
 }
 
+
 function renderCart() {
   if (!cartItemsElement) return;
 
@@ -1578,63 +1579,6 @@ function renderCart() {
   }
 }
 
-    cartItemsElement.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <div class="cart-item-info">
-          <strong>${escapeHTML(item.name)}</strong>
-          <small style="display:block;color:#987b42">
-            Цена по запросу
-          </small>
-        </div>
-
-        <input
-          class="cart-quantity"
-          type="number"
-          min="0.1"
-          step="0.1"
-          value="${Number(item.quantity) || 1}"
-          data-quantity="${escapeHTML(item.id)}"
-          aria-label="Количество">
-
-        <strong style="font-size:12px;color:#987b42">
-          Уточняется
-        </strong>
-
-        <button
-          type="button"
-          class="remove-button"
-          data-remove="${escapeHTML(item.id)}"
-          aria-label="Удалить товар">×</button>
-      </div>
-    `).join("");
-  }
-
-  if (cartTotalElement) {
-    cartTotalElement.textContent = cart.length
-      ? "Цена по запросу"
-      : "0 ₽";
-  }
-
-  const count = cart.reduce(
-    (sum, item) => sum + Number(item.quantity || 0),
-    0
-  );
-
-  const counter = $("#cartCount");
-
-  if (counter) {
-    const floatingCount = $("#gmFloatingCartCount");
-
-if (floatingCount) {
-  floatingCount.textContent = count;
-  floatingCount.style.display = cart.length ? "inline-flex" : "none";
-}
-    counter.textContent = count;
-    counter.style.display = cart.length ? "inline-flex" : "none";
-  }
-}
-
-cartItemsElement?.addEventListener("click", event => {
   const remove = event.target.closest("[data-remove]");
   if (!remove) return;
 
