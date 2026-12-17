@@ -6,10 +6,10 @@ import {
 } from "./config.js";
 
 /* =========================================
-   ГОРНОЕ МЯСО — НОВАЯ ВЕРСИЯ
+   ГОРНОЕ МЯСО — APP.JS
 ========================================= */
 
-const $ = (selector) => document.querySelector(selector);
+const $ = selector => document.querySelector(selector);
 
 const productsGrid = $("#productsGrid");
 const searchInput = $("#searchInput");
@@ -49,6 +49,8 @@ let selectedCategory = "Все";
 let cart = [];
 let userProfile = {};
 let activeSlides = {};
+let slideLoadTokens = {};
+let galleryTouch = null;
 
 try {
   cart = JSON.parse(localStorage.getItem("gornoeMeatCart") || "[]");
@@ -59,12 +61,12 @@ try {
 
 /* =========================================
    ТОВАРЫ
-   ФОТО ИЛЛЮСТРАТИВНЫЕ
 ========================================= */
 
-const photo = (id) =>
+const photo = id =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
-const localPhoto = (path) => new URL(path, import.meta.url).href;
+
+const localPhoto = path => new URL(path, import.meta.url).href;
 
 const products = [
   {
@@ -85,14 +87,14 @@ const products = [
     category: "Мясо",
     description: "Свежая баранина",
     unit: "кг",
-   images: [
-  localPhoto("../images/lamb/lamb-1.webp"),
-  localPhoto("../images/lamb/lamb-2.webp"),
-  localPhoto("../images/lamb/lamb-3.webp"),
-  localPhoto("../images/lamb/lamb-4.jpg"),
-  localPhoto("../images/lamb/lamb-5.webp"),
-  localPhoto("../images/lamb/lamb-6.webp")
-]
+    images: [
+      localPhoto("../images/lamb/lamb-1.webp"),
+      localPhoto("../images/lamb/lamb-2.webp"),
+      localPhoto("../images/lamb/lamb-3.webp"),
+      localPhoto("../images/lamb/lamb-4.jpg"),
+      localPhoto("../images/lamb/lamb-5.webp"),
+      localPhoto("../images/lamb/lamb-6.webp")
+    ]
   },
   {
     id: "tenderloin",
@@ -101,10 +103,10 @@ const products = [
     description: "Мясная вырезка",
     unit: "кг",
     images: [
-  localPhoto("../images/images/vyrezka/vyrezka-1.webp"),
-  localPhoto("../images/images/vyrezka/vyrezka-2.avif"),
-  localPhoto("../images/images/vyrezka/vyrezka-3.webp")
-]
+      localPhoto("../images/images/vyrezka/vyrezka-1.webp"),
+      localPhoto("../images/images/vyrezka/vyrezka-2.avif"),
+      localPhoto("../images/images/vyrezka/vyrezka-3.webp")
+    ]
   },
   {
     id: "minced",
@@ -395,7 +397,7 @@ const products = [
 ];
 
 /* =========================================
-   СТИЛИ И НОВОГОДНИЙ ДИЗАЙН
+   ДИЗАЙН
 ========================================= */
 
 function installDesign() {
@@ -439,83 +441,50 @@ function installDesign() {
     }
 
     .gm-header-garland {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -13px;
-  height: 25px;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  gap: 5px;
-  pointer-events: none;
-  z-index: 50;
-}
-
-.gm-header-garland::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 2px;
-  height: 16px;
-  border-top: 2px solid #47744f;
-  border-radius: 50%;
-  transform: rotate(2deg);
-}
-
-.gm-header-garland i {
-  position: relative;
-  z-index: 2;
-  width: 8px;
-  height: 11px;
-  border-radius: 50%;
-  background: #e84b42;
-  box-shadow: 0 0 10px #e84b42;
-  animation: gmGlow 1.5s infinite alternate;
-}
-
-.gm-header-garland i:nth-child(2n) {
-  background: #f5d46b;
-  box-shadow: 0 0 10px #f5d46b;
-}
-
-.gm-header-garland i:nth-child(3n) {
-  background: #65c878;
-  box-shadow: 0 0 10px #65c878;
-}
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -13px;
+      height: 25px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      gap: 5px;
+      pointer-events: none;
+      z-index: 50;
+    }
 
     .gm-header-garland::before {
       content: "";
       position: absolute;
-      height: 12px;
-      left: -8px;
-      right: -8px;
-      top: -4px;
+      left: 0;
+      right: 0;
+      top: 2px;
+      height: 16px;
       border-top: 2px solid #47744f;
       border-radius: 50%;
-      transform: rotate(-3deg);
+      transform: rotate(2deg);
     }
 
-    .gm-bulb {
-      width: 7px;
-      height: 10px;
+    .gm-header-garland i {
+      position: relative;
+      z-index: 2;
+      width: 8px;
+      height: 11px;
       border-radius: 50%;
-      background: #e5c76d;
-      box-shadow: 0 0 9px #e5c76d;
-      animation: gmGlow 1.8s infinite alternate;
+      background: #e84b42;
+      box-shadow: 0 0 10px #e84b42;
+      animation: gmGlow 1.5s infinite alternate;
     }
 
-    .gm-bulb:nth-child(2n) {
-      background: #d75b4b;
-      box-shadow: 0 0 9px #d75b4b;
-      animation-delay: .6s;
+    .gm-header-garland i:nth-child(2n) {
+      background: #f5d46b;
+      box-shadow: 0 0 10px #f5d46b;
     }
 
-    .gm-bulb:nth-child(3n) {
-      background: #7fbd88;
-      box-shadow: 0 0 9px #7fbd88;
-      animation-delay: 1s;
+    .gm-header-garland i:nth-child(3n) {
+      background: #65c878;
+      box-shadow: 0 0 10px #65c878;
     }
 
     @keyframes gmGlow {
@@ -567,6 +536,7 @@ function installDesign() {
       height: 225px !important;
       overflow: hidden;
       background: #e8e8e2;
+      touch-action: pan-y;
     }
 
     .gm-photo-track {
@@ -602,20 +572,20 @@ function installDesign() {
     .gm-photo-next { right: 9px; }
 
     .gm-photo-dots {
-  position: absolute !important;
-  bottom: 11px !important;
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%) !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: max-content;
-  gap: 7px;
-  z-index: 10;
-  margin: 0;
-  padding: 0;
-}
+      position: absolute !important;
+      bottom: 11px !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: max-content;
+      gap: 7px;
+      z-index: 10;
+      margin: 0;
+      padding: 0;
+    }
 
     .gm-photo-dot {
       width: 7px;
@@ -859,129 +829,138 @@ function installDesign() {
       font-weight: 800;
       margin: 15px 0;
     }
-/* Праздничные гирлянды на карточках */
-.gm-card-garland {
-  position: absolute;
-  top: 3px;
-  left: 8px;
-  right: 8px;
-  height: 25px;
-  z-index: 4;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  pointer-events: none;
-}
 
-.gm-card-garland::before {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 0;
-  right: 0;
-  height: 12px;
-  border-top: 2px solid #47744f;
-  border-radius: 50%;
-}
+    .gm-card-garland {
+      position: absolute;
+      top: 3px;
+      left: 8px;
+      right: 8px;
+      height: 25px;
+      z-index: 4;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+    }
 
-.gm-card-garland i {
-  position: relative;
-  z-index: 2;
-  width: 7px;
-  height: 10px;
-  margin-top: 8px;
-  border-radius: 50%;
-  background: #e84b42;
-  box-shadow: 0 0 8px #e84b42;
-  animation: gmGlow 1.8s infinite alternate;
-}
+    .gm-card-garland::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      border-top: 2px solid #47744f;
+      border-radius: 50%;
+    }
 
-.gm-card-garland i:nth-child(2n) {
-  background: #f5d46b;
-  box-shadow: 0 0 9px #f5d46b;
-}
+    .gm-card-garland i {
+      position: relative;
+      z-index: 2;
+      width: 7px;
+      height: 10px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: #e84b42;
+      box-shadow: 0 0 8px #e84b42;
+      animation: gmGlow 1.8s infinite alternate;
+    }
 
-.gm-card-garland i:nth-child(3n) {
-  background: #65c878;
-  box-shadow: 0 0 9px #65c878;
-}
+    .gm-card-garland i:nth-child(2n) {
+      background: #f5d46b;
+      box-shadow: 0 0 9px #f5d46b;
+    }
 
-.gm-card-garland i:nth-child(4n) {
-  animation-delay: .7s;
-}
+    .gm-card-garland i:nth-child(3n) {
+      background: #65c878;
+      box-shadow: 0 0 9px #65c878;
+    }
 
-.product-image {
-  touch-action: pan-y;
-}
+    .gm-card-garland i:nth-child(4n) {
+      animation-delay: .7s;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .gm-card-garland i {
-    animation: none;
-  }
-}
+    #openCart {
+      display: none !important;
+    }
+
+    #gmFloatingCart {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 21px;
+      border: 1px solid #e4c779;
+      border-radius: 18px;
+      color: #f5df9e;
+      background: linear-gradient(145deg, #294b35, #142319);
+      box-shadow: 0 9px 28px rgba(0,0,0,.28);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #gmFloatingCart svg {
+      width: 25px;
+      height: 25px;
+      stroke: #e4c779;
+    }
+
+    #gmFloatingCart .gm-cart-count {
+      min-width: 23px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: #a9362d;
+      font-size: 12px;
+    }
+
     @media(max-width:600px) {
-      .product-image { height: 190px !important; }
-      .gm-header-garland { right: 5px; transform: scale(.8); }
+      .product-image {
+        height: 190px !important;
+      }
+
+      .gm-header-garland {
+        right: 5px;
+        transform: scale(.8);
+      }
+
       .cart-item {
         grid-template-columns: 1fr 70px auto 30px;
         gap: 6px;
         font-size: 13px;
       }
-      .gm-modal-card { padding: 17px; }
+
+      .gm-modal-card {
+        padding: 17px;
+      }
+
+      #gmFloatingCart {
+        right: 15px;
+        bottom: 18px;
+      }
     }
-    /* Плавающая корзина */
-#openCart {
-  display: none !important;
-}
 
-#gmFloatingCart {
-  position: fixed;
-  right: 20px;
-  bottom: 22px;
-  z-index: 9998;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 21px;
-  border: 1px solid #e4c779;
-  border-radius: 18px;
-  color: #f5df9e;
-  background: linear-gradient(145deg, #294b35, #142319);
-  box-shadow: 0 9px 28px rgba(0,0,0,.28);
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-#gmFloatingCart svg {
-  width: 25px;
-  height: 25px;
-  stroke: #e4c779;
-}
-
-#gmFloatingCart .gm-cart-count {
-  min-width: 23px;
-  height: 23px;
-  padding: 0 6px;
-  border-radius: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  background: #a9362d;
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  #gmFloatingCart {
-    right: 15px;
-    bottom: 18px;
-  }
-}
+    @media (prefers-reduced-motion: reduce) {
+      .gm-card-garland i {
+        animation: none;
+      }
+    }
   `;
 
   document.head.appendChild(style);
 }
+
+/* =========================================
+   ЛОГОТИП И ШАПКА
+========================================= */
 
 function logoSVG() {
   return `
@@ -999,6 +978,7 @@ function logoSVG() {
     </svg>
   `;
 }
+
 function installHeaderDesign() {
   const logo = $(".brand-mark");
 
@@ -1006,9 +986,8 @@ function installHeaderDesign() {
     logo.innerHTML = logoSVG();
   }
 
-  // Удаляем только гирлянду над названием магазина
   document.querySelectorAll(".brand .gm-header-garland")
-    .forEach(el => el.remove());
+    .forEach(element => element.remove());
 
   const accountButton = $("#openAuth");
 
@@ -1019,6 +998,7 @@ function installHeaderDesign() {
     `;
   }
 }
+
 /* =========================================
    ОБЩИЕ ФУНКЦИИ
 ========================================= */
@@ -1049,6 +1029,7 @@ function showToast(message) {
   if (!toast) {
     toast = document.createElement("div");
     toast.id = "siteToast";
+
     Object.assign(toast.style, {
       position: "fixed",
       bottom: "24px",
@@ -1064,6 +1045,7 @@ function showToast(message) {
       textAlign: "center",
       fontSize: "14px"
     });
+
     document.body.appendChild(toast);
   }
 
@@ -1071,6 +1053,7 @@ function showToast(message) {
   toast.style.display = "block";
 
   clearTimeout(toast.hideTimer);
+
   toast.hideTimer = setTimeout(() => {
     toast.style.display = "none";
   }, 3000);
@@ -1078,6 +1061,7 @@ function showToast(message) {
 
 function showMessage(element, message, isError = false) {
   if (!element) return;
+
   element.textContent = message;
   element.style.color = isError ? "#b83232" : "#26834a";
 }
@@ -1168,7 +1152,11 @@ async function saveUserProfile(user, name, phone) {
     updatedAt: serverTimestamp()
   }, { merge: true });
 
-  userProfile = { name, phone, email: user.email || "" };
+  userProfile = {
+    name,
+    phone,
+    email: user.email || ""
+  };
 }
 
 function updateAccountInterface() {
@@ -1222,6 +1210,7 @@ categoriesElement?.addEventListener("click", event => {
   if (!button) return;
 
   selectedCategory = button.dataset.category;
+
   renderCategories();
   renderProducts();
 });
@@ -1266,10 +1255,11 @@ function renderProducts() {
     return `
       <article class="product-card">
         <div class="product-image">
-         <div class="gm-card-garland" aria-hidden="true">
-  <i></i><i></i><i></i><i></i><i></i>
-  <i></i><i></i><i></i><i></i><i></i>
-</div>
+
+          <div class="gm-card-garland" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
 
           <div class="gm-photo-track">
             <img
@@ -1337,15 +1327,13 @@ function renderProducts() {
 
 searchInput?.addEventListener("input", renderProducts);
 
-let slideLoadTokens = {};
-
 function setProductSlide(id, index) {
   const product = products.find(item => item.id === id);
-  if (!product) return;
+  if (!product || !productsGrid) return;
 
   const card = [...productsGrid.querySelectorAll(".product-card")]
-    .find(el =>
-      el.querySelector("[data-photo-next]")?.dataset.photoNext === id
+    .find(element =>
+      element.querySelector("[data-photo-next]")?.dataset.photoNext === id
     );
 
   if (!card) return;
@@ -1392,7 +1380,8 @@ productsGrid?.addEventListener("click", event => {
   const add = event.target.closest("[data-add]");
 
   if (prev || next || dot) {
-    const id = prev?.dataset.photoPrev ||
+    const id =
+      prev?.dataset.photoPrev ||
       next?.dataset.photoNext ||
       dot?.dataset.photoDot;
 
@@ -1409,11 +1398,12 @@ productsGrid?.addEventListener("click", event => {
     return;
   }
 
-  if (add) addToCart(add.dataset.add);
+  if (add) {
+    addToCart(add.dataset.add);
+  }
 });
 
-/* Перелистывание фотографий свайпом на телефоне */
-let galleryTouch = null;
+/* Свайп фотографий на телефоне */
 
 productsGrid?.addEventListener("touchstart", event => {
   const area = event.target.closest(".product-image");
@@ -1444,11 +1434,15 @@ productsGrid?.addEventListener("touchend", event => {
 
   const next = area.querySelector("[data-photo-next]");
   const prev = area.querySelector("[data-photo-prev]");
-  const id = next?.dataset.photoNext || prev?.dataset.photoPrev;
+
+  const id =
+    next?.dataset.photoNext ||
+    prev?.dataset.photoPrev;
 
   if (!id) return;
 
   const current = activeSlides[id] || 0;
+
   setProductSlide(id, current + (dx < 0 ? 1 : -1));
 });
 
@@ -1481,9 +1475,9 @@ function addToCart(productId) {
   saveCart();
   renderCart();
   renderProducts();
+
   showToast(`${product.name} добавлен в корзину`);
 }
-
 
 function installFloatingCart() {
   if ($("#gmFloatingCart")) return;
@@ -1511,7 +1505,6 @@ function installFloatingCart() {
 
   document.body.appendChild(button);
 }
-
 
 function renderCart() {
   if (!cartItemsElement) return;
@@ -1567,18 +1560,23 @@ function renderCart() {
   );
 
   const counter = $("#cartCount");
+
   if (counter) {
     counter.textContent = count;
     counter.style.display = cart.length ? "inline-flex" : "none";
   }
 
   const floatingCount = $("#gmFloatingCartCount");
+
   if (floatingCount) {
     floatingCount.textContent = count;
     floatingCount.style.display = cart.length ? "inline-flex" : "none";
   }
 }
 
+/* Удаление товаров — исправленный обработчик */
+
+cartItemsElement?.addEventListener("click", event => {
   const remove = event.target.closest("[data-remove]");
   if (!remove) return;
 
@@ -1589,11 +1587,16 @@ function renderCart() {
   renderProducts();
 });
 
+/* Изменение количества */
+
 cartItemsElement?.addEventListener("change", event => {
   const input = event.target.closest("[data-quantity]");
   if (!input) return;
 
-  const item = cart.find(product => product.id === input.dataset.quantity);
+  const item = cart.find(product =>
+    product.id === input.dataset.quantity
+  );
+
   if (!item) return;
 
   const quantity = Number(input.value);
@@ -1615,28 +1618,11 @@ cartItemsElement?.addEventListener("change", event => {
 
 function openModal(modal) {
   if (!modal) return;
+
   modal.classList.add("open");
   document.body.classList.add("modal-open");
 }
-function installFloatingCart() {
-  if ($("#gmFloatingCart")) return;
 
-  const button = document.createElement("button");
-  button.id = "gmFloatingCart";
-  button.type = "button";
-
-  button.innerHTML = `
-    <span>🛒 Корзина</span>
-    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
-  `;
-
-  button.addEventListener("click", () => {
-    renderCart();
-    openModal(cartModal);
-  });
-
-  document.body.appendChild(button);
-}
 function closeModal(modal) {
   if (!modal) return;
 
@@ -1662,7 +1648,9 @@ $("#closeAuth")?.addEventListener("click", () => {
 
 [authModal, cartModal].forEach(modal => {
   modal?.addEventListener("click", event => {
-    if (event.target === modal) closeModal(modal);
+    if (event.target === modal) {
+      closeModal(modal);
+    }
   });
 });
 
@@ -1686,7 +1674,9 @@ function setAuthMode(loginMode) {
       : "Создать аккаунт";
   }
 
-  if (authForm) authForm.style.display = "";
+  if (authForm) {
+    authForm.style.display = "";
+  }
 
   $("#accountInfo")?.remove();
 
@@ -1759,6 +1749,7 @@ authForm?.addEventListener("submit", async event => {
     authForm.reset();
     closeModal(authModal);
     updateAccountInterface();
+
   } catch (error) {
     console.error(error);
 
@@ -1774,7 +1765,8 @@ authForm?.addEventListener("submit", async event => {
 
     showMessage(
       authMessage,
-      messages[error.code] || "Не удалось выполнить действие. Проверьте данные.",
+      messages[error.code] ||
+        "Не удалось выполнить действие. Проверьте данные.",
       true
     );
   }
@@ -1791,14 +1783,20 @@ function openAccountModal() {
     return;
   }
 
-  if (authForm) authForm.style.display = "none";
-  if (authTitle) authTitle.textContent = "Мой аккаунт";
+  if (authForm) {
+    authForm.style.display = "none";
+  }
+
+  if (authTitle) {
+    authTitle.textContent = "Мой аккаунт";
+  }
 
   let info = $("#accountInfo");
 
   if (!info) {
     info = document.createElement("div");
     info.id = "accountInfo";
+
     authModal.querySelector(".modal-card")?.appendChild(info);
   }
 
@@ -1806,16 +1804,26 @@ function openAccountModal() {
     <div class="gm-profile-head">
       <div class="gm-profile-avatar">${logoSVG()}</div>
       <div>
-        <h3>${escapeHTML(currentUser.displayName || userProfile.name || "Покупатель")}</h3>
+        <h3>${escapeHTML(
+          currentUser.displayName ||
+          userProfile.name ||
+          "Покупатель"
+        )}</h3>
         <p>Личный кабинет «Горное мясо»</p>
       </div>
     </div>
 
     <div class="gm-account-details">
       <h3 class="gm-section-title">Мои данные</h3>
-      <p><strong>Имя:</strong> ${escapeHTML(currentUser.displayName || userProfile.name || "Не указано")}</p>
-      <p><strong>Телефон:</strong> ${escapeHTML(userProfile.phone || "Не указан")}</p>
-      <p><strong>Почта:</strong> ${escapeHTML(currentUser.email || "Не указана")}</p>
+      <p><strong>Имя:</strong> ${escapeHTML(
+        currentUser.displayName || userProfile.name || "Не указано"
+      )}</p>
+      <p><strong>Телефон:</strong> ${escapeHTML(
+        userProfile.phone || "Не указан"
+      )}</p>
+      <p><strong>Почта:</strong> ${escapeHTML(
+        currentUser.email || "Не указана"
+      )}</p>
     </div>
 
     <div class="gm-account-orders">
@@ -1857,7 +1865,10 @@ $("#openAuth")?.addEventListener("click", openAccountModal);
 async function loadOrderHistory() {
   if (!currentUser || !db) return;
 
-  const list = $("#accountOrdersList") || $("#ordersHistoryList");
+  const list =
+    $("#accountOrdersList") ||
+    $("#ordersHistoryList");
+
   if (!list) return;
 
   try {
@@ -1902,23 +1913,26 @@ async function loadOrderHistory() {
           ${Number(item.quantity)} ${escapeHTML(item.unit || "шт.")}
         </li>
       `).join("");
-return `
-  <article class="history-order">
-    <div>
-      <strong>Заказ №${escapeHTML(order.id.slice(0, 7))}</strong>
-      <span>${escapeHTML(date)}</span>
-    </div>
 
-    <div class="gm-order-status">
-      <span>СТАТУС ЗАКАЗА</span>
-      <strong>${escapeHTML(order.status || "Новый")}</strong>
-    </div>
+      return `
+        <article class="history-order">
+          <div>
+            <strong>Заказ №${escapeHTML(order.id.slice(0, 7))}</strong>
+            <span>${escapeHTML(date)}</span>
+          </div>
 
-    <ul>${items}</ul>
-    <strong class="gm-total-note">Цена по запросу</strong>
-  </article>
-`;
+          <div class="gm-order-status">
+            <span>СТАТУС ЗАКАЗА</span>
+            <strong>${escapeHTML(order.status || "Новый")}</strong>
+          </div>
+
+          <ul>${items}</ul>
+
+          <strong class="gm-total-note">Цена по запросу</strong>
+        </article>
+      `;
     }).join("");
+
   } catch (error) {
     console.error("История заказов:", error);
     list.innerHTML = "<p>Не удалось загрузить заказы.</p>";
@@ -1967,6 +1981,7 @@ async function submitOrder(event) {
     customerName: name,
     phone,
     comment,
+
     items: cart.map(item => ({
       id: item.id,
       name: item.name,
@@ -1974,6 +1989,7 @@ async function submitOrder(event) {
       quantity: Number(item.quantity),
       unit: item.unit
     })),
+
     total: null,
     priceStatus: "Цена по запросу",
     status: "Новый",
@@ -2015,6 +2031,7 @@ async function submitOrder(event) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Отправить заказ в WhatsApp";
+
       orderForm.appendChild(link);
     }
 
@@ -2024,6 +2041,7 @@ async function submitOrder(event) {
     }
 
     cart = [];
+
     saveCart();
     renderCart();
     renderProducts();
@@ -2033,6 +2051,7 @@ async function submitOrder(event) {
     await loadOrderHistory();
 
     showToast("Заказ сохранён! Теперь отправьте его в WhatsApp.");
+
   } catch (error) {
     console.error("Заказ:", error);
     showToast("Не удалось сохранить заказ. Попробуйте ещё раз.");
@@ -2075,6 +2094,7 @@ async function loadReviews() {
         <p>${escapeHTML(review.text || "")}</p>
       </article>
     `).join("");
+
   } catch (error) {
     console.error("Отзывы:", error);
   }
@@ -2118,8 +2138,11 @@ reviewForm?.addEventListener("submit", async event => {
     });
 
     reviewForm.reset();
+
     showToast("Спасибо за ваш отзыв!");
+
     await loadReviews();
+
   } catch (error) {
     console.error("Отзыв:", error);
     showToast("Не удалось отправить отзыв");
@@ -2153,7 +2176,7 @@ function createSnow() {
 }
 
 /* =========================================
-   ЗАПУСК
+   ЗАПУСК САЙТА
 ========================================= */
 
 async function startApp() {
@@ -2162,7 +2185,10 @@ async function startApp() {
   installFloatingCart();
 
   const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
   renderCategories();
   renderProducts();
@@ -2175,4 +2201,5 @@ async function startApp() {
   renderProducts();
   renderCart();
 }
+
 startApp();
