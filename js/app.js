@@ -51,6 +51,8 @@ let userProfile = {};
 let activeSlides = {};
 let slideLoadTokens = {};
 let galleryTouch = null;
+let activeCartSlides = {};
+let cartGalleryTouch = null;
 
 try {
   cart = JSON.parse(localStorage.getItem("gornoeMeatCart") || "[]");
@@ -771,14 +773,96 @@ function installDesign() {
       padding-left: 20px;
     }
 
-    .cart-item {
-      display: grid !important;
-      grid-template-columns: minmax(100px,1fr) 80px auto 34px;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 0;
-      border-bottom: 1px solid #eee9df;
-    }
+   .cart-item {
+  display: grid !important;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee9df;
+}
+
+.cart-item-photo {
+  position: relative;
+  width: 125px;
+  height: 110px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #eeeae1;
+}
+
+.cart-item-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-details {
+  min-width: 0;
+}
+
+.cart-item-details strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #203b2a;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.cart-photo-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 50%;
+  background: #17251cbb;
+  color: white;
+  cursor: pointer;
+}
+
+.cart-photo-prev { left: 5px; }
+.cart-photo-next { right: 5px; }
+
+.cart-photo-dots {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.cart-photo-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff80;
+}
+
+.cart-photo-dots i.active {
+  background: white;
+}
+
+@media(max-width:600px) {
+  .cart-item {
+    grid-template-columns: 105px minmax(0,1fr);
+    gap: 10px;
+  }
+
+  .cart-item-photo {
+    width: 105px;
+    height: 100px;
+  }
+}
 
     .cart-quantity {
       width: 75px;
@@ -1517,35 +1601,61 @@ function renderCart() {
       </div>
     `;
   } else {
-    cartItemsElement.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <div class="cart-item-info">
-          <strong>${escapeHTML(item.name)}</strong>
-          <small style="display:block;color:#987b42">
-            Цена по запросу
-          </small>
+    cartItemsElement.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+      const images = product?.images || [];
+      const index = (activeCartSlides[item.id] || 0) % Math.max(images.length, 1);
+
+      return `
+        <div class="cart-item">
+
+          <div class="cart-item-photo">
+            ${images.length ? `
+              <img src="${escapeHTML(images[index])}"
+                alt="${escapeHTML(item.name)}">
+
+              ${images.length > 1 ? `
+                <button class="cart-photo-arrow cart-photo-prev"
+                  data-cart-prev="${escapeHTML(item.id)}">‹</button>
+
+                <button class="cart-photo-arrow cart-photo-next"
+                  data-cart-next="${escapeHTML(item.id)}">›</button>
+
+                <div class="cart-photo-dots">
+                  ${images.map((_, i) => `
+                    <i class="${i === index ? "active" : ""}"></i>
+                  `).join("")}
+                </div>
+              ` : ""}
+            ` : ""}
+          </div>
+
+          <div class="cart-item-details">
+            <strong>${escapeHTML(item.name)}</strong>
+
+            <small style="color:#987b42">
+              Цена по запросу
+            </small>
+
+            <div class="cart-item-controls">
+              <input
+                class="cart-quantity"
+                type="number"
+                min="0.1"
+                step="0.1"
+                value="${Number(item.quantity) || 1}"
+                data-quantity="${escapeHTML(item.id)}">
+
+              <button
+                type="button"
+                class="remove-button"
+                data-remove="${escapeHTML(item.id)}">×</button>
+            </div>
+          </div>
+
         </div>
-
-        <input
-          class="cart-quantity"
-          type="number"
-          min="0.1"
-          step="0.1"
-          value="${Number(item.quantity) || 1}"
-          data-quantity="${escapeHTML(item.id)}"
-          aria-label="Количество">
-
-        <strong style="font-size:12px;color:#987b42">
-          Уточняется
-        </strong>
-
-        <button
-          type="button"
-          class="remove-button"
-          data-remove="${escapeHTML(item.id)}"
-          aria-label="Удалить товар">×</button>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   if (cartTotalElement) {
@@ -1555,24 +1665,40 @@ function renderCart() {
   }
 
   const count = cart.reduce(
-    (sum, item) => sum + Number(item.quantity || 0),
-    0
+    (sum, item) => sum + Number(item.quantity || 0), 0
   );
 
   const counter = $("#cartCount");
-
   if (counter) {
     counter.textContent = count;
     counter.style.display = cart.length ? "inline-flex" : "none";
   }
 
   const floatingCount = $("#gmFloatingCartCount");
-
   if (floatingCount) {
     floatingCount.textContent = count;
     floatingCount.style.display = cart.length ? "inline-flex" : "none";
   }
 }
+cartItemsElement?.addEventListener("click", event => {
+  const prev = event.target.closest("[data-cart-prev]");
+  const next = event.target.closest("[data-cart-next]");
+
+  if (!prev && !next) return;
+
+  const id = prev?.dataset.cartPrev || next?.dataset.cartNext;
+  const product = products.find(p => p.id === id);
+
+  if (!product || !product.images.length) return;
+
+  const current = activeCartSlides[id] || 0;
+
+  activeCartSlides[id] =
+    (current + (next ? 1 : -1) + product.images.length)
+    % product.images.length;
+
+  renderCart();
+});
 
 /* Удаление товаров — исправленный обработчик */
 
