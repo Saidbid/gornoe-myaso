@@ -1485,48 +1485,6 @@ function addToCart(productId) {
 }
 
 function renderCart() {
-  function installFloatingCart() {
-  if ($("#gmFloatingCart")) return;
-
-  const button = document.createElement("button");
-  button.id = "gmFloatingCart";
-  button.type = "button";
-  button.innerHTML = `
-    <span>🛒 Корзина</span>
-    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
-  `;
-
-  button.addEventListener("click", () => {
-    renderCart();
-    openModal(cartModal);
-  });
-
-  document.body.appendChild(button);
-}
-  function installFloatingCart() {
-  if ($("#gmFloatingCart")) return;
-
-  const button = document.createElement("button");
-  button.id = "gmFloatingCart";
-  button.type = "button";
-
-  button.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="9" cy="21" r="1"/>
-      <circle cx="19" cy="21" r="1"/>
-      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-    </svg>
-    <span>Корзина</span>
-    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
-  `;
-
-  button.addEventListener("click", () => {
-    renderCart();
-    openModal(cartModal);
-  });
-
   document.body.appendChild(button);
 }
   if (!cartItemsElement) return;
@@ -1635,7 +1593,25 @@ function openModal(modal) {
   modal.classList.add("open");
   document.body.classList.add("modal-open");
 }
+function installFloatingCart() {
+  if ($("#gmFloatingCart")) return;
 
+  const button = document.createElement("button");
+  button.id = "gmFloatingCart";
+  button.type = "button";
+
+  button.innerHTML = `
+    <span>🛒 Корзина</span>
+    <span class="gm-cart-count" id="gmFloatingCartCount">0</span>
+  `;
+
+  button.addEventListener("click", () => {
+    renderCart();
+    openModal(cartModal);
+  });
+
+  document.body.appendChild(button);
+}
 function closeModal(modal) {
   if (!modal) return;
 
