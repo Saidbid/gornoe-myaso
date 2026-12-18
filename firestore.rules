@@ -46,13 +46,16 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
   }
-    // Глобальная визуальная симуляция взлома
+  
+    // Глобальная визуальная симуляция
     match /siteEffects/{effectId} {
       // Все посетители могут видеть состояние эффекта
       allow read: if true;
 
-      // Запускать и отменять может только администратор
-      allow create, update: if isAdmin()
+      // Запуск и отмена доступны только твоему аккаунту
+      allow create, update: if
+        request.auth != null
+        && request.auth.uid == "Q82VSoAMsKRtFFd3EHec1Ieokv23"
         && effectId == "global"
         && request.resource.data.keys().hasOnly([
           "active",
@@ -63,7 +66,6 @@ service cloud.firestore {
         && request.resource.data.startedAt is timestamp
         && request.resource.data.startedBy == request.auth.uid;
 
-      allow delete: if isAdmin()
-        && effectId == "global";
+      // Удалять документ не требуется
+      allow delete: if false;
     }
-}
