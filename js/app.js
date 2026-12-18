@@ -1175,6 +1175,11 @@ async function initializeFirebase() {
 
     firebaseReady = true;
 
+    
+    // ===== ВИЗУАЛЬНАЯ СИМУЛЯЦИЯ =====
+    startHackerSimulationListener(db, firestoreModule);
+
+
     authModule.onAuthStateChanged(auth, async user => {
       currentUser = user || null;
       userProfile = {};
@@ -2380,3 +2385,116 @@ async function startApp() {
 }
 
 startApp();
+
+function startHackerSimulationListener(db, firestore) {
+  const { doc, onSnapshot } = firestore;
+
+  const effectRef = doc(db, "siteEffects", "global");
+
+  onSnapshot(effectRef, snapshot => {
+    const data = snapshot.exists() ? snapshot.data() : null;
+
+    if (data?.active === true) {
+      showHackerSimulation();
+    } else {
+      hideHackerSimulation();
+    }
+  }, error => {
+    console.error("Simulation listener:", error);
+  });
+}
+
+let hackerInterval = null;
+let hackerOverlay = null;
+
+function showHackerSimulation() {
+  if (hackerOverlay) return;
+
+  hackerOverlay = document.createElement("div");
+
+  hackerOverlay.id = "hackerSimulation";
+
+  Object.assign(hackerOverlay.style, {
+    position: "fixed",
+    inset: "0",
+    zIndex: "999999",
+    background: "#020702",
+    color: "#21ff63",
+    fontFamily: "monospace",
+    fontSize: "11px",
+    padding: "12px",
+    overflow: "hidden",
+    boxSizing: "border-box"
+  });
+
+  const header = document.createElement("div");
+  header.textContent = "SYSTEM DIAGNOSTICS // VISUAL SIMULATION";
+  header.style.marginBottom = "12px";
+  header.style.color = "#aaffbb";
+
+  const status = document.createElement("div");
+  status.textContent = "DEMO MODE — NO DATA IS BEING DELETED";
+  status.style.marginBottom = "12px";
+  status.style.color = "#fff";
+
+  const terminal = document.createElement("div");
+  Object.assign(terminal.style, {
+    height: "calc(100% - 65px)",
+    overflow: "hidden",
+    whiteSpace: "pre-wrap",
+    wordBreak: "break-all",
+    lineHeight: "1.5"
+  });
+
+  hackerOverlay.append(header, status, terminal);
+  document.body.appendChild(hackerOverlay);
+
+  const messages = [
+    "SYSTEM CHECK INITIALIZED",
+    "CONNECTING TO LOCAL DEMO ENVIRONMENT",
+    "VERIFYING DISPLAY MODULE",
+    "DATABASE STATUS: SAFE",
+    "PRODUCT RECORDS: UNCHANGED",
+    "ORDER RECORDS: UNCHANGED",
+    "USER ACCOUNTS: UNCHANGED",
+    "SIMULATION ENGINE: RUNNING",
+    "VISUAL TERMINAL: ACTIVE",
+    "SECURITY STATUS: NO REAL OPERATIONS",
+    "WAITING FOR ADMINISTRATOR COMMAND"
+  ];
+
+  let count = 0;
+
+  hackerInterval = setInterval(() => {
+    const time = new Date().toLocaleTimeString();
+
+    const line =
+      `[${time}] [INFO] ${messages[count % messages.length]} ` +
+      `0x${Math.random().toString(16).slice(2, 10).toUpperCase()}`;
+
+    terminal.textContent += line + "\n";
+
+    if (terminal.childNodes.length > 100) {
+      terminal.textContent = terminal.textContent
+        .split("\n")
+        .slice(-70)
+        .join("\n");
+    }
+
+    terminal.scrollTop = terminal.scrollHeight;
+    count++;
+  }, 180);
+}
+
+function hideHackerSimulation() {
+  if (hackerInterval) {
+    clearInterval(hackerInterval);
+    hackerInterval = null;
+  }
+
+  if (hackerOverlay) {
+    hackerOverlay.remove();
+    hackerOverlay = null;
+  }
+}
+
