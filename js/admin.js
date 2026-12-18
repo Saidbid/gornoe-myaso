@@ -19,6 +19,8 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+const SIMULATION_ADMIN_UID = "Q82VSoAMsKRtFFd3EHec1Ieokv23";
+
 const ADMIN_UID = "Q82VSoAMsKRtFFd3EHec1Ieokv23";
 
 const app = getApps().length
@@ -247,6 +249,7 @@ function createAdminInterface() {
         <button data-tab="reviews">Отзывы</button>
         <button data-tab="users">Клиенты</button>
         <button data-tab="announcements">Объявления</button>
+        <div class="admin-content" id="adminContent">
       </div>
 
       <div class="admin-content" id="adminContent">
@@ -696,4 +699,51 @@ onAuthStateChanged(auth, user => {
   if (!user || user.uid !== ADMIN_UID) return;
 
   createAdminInterface();
+});
+
+async function setSimulationState(active) {
+  const user = auth.currentUser;
+
+  if (!user || user.uid !== SIMULATION_ADMIN_UID) {
+    alert("Нет доступа");
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, "siteEffects", "global"), {
+      active,
+      startedAt: serverTimestamp(),
+      startedBy: user.uid
+    });
+
+    alert(active
+      ? "Демонстрация запущена"
+      : "Демонстрация отменена");
+  } catch (error) {
+    console.error(error);
+    alert("Ошибка: " + error.message);
+  }
+}
+
+document.addEventListener("click", event => {
+  if (event.target.id === "startSimulation") {
+    setSimulationState(true);
+  }
+
+  if (event.target.id === "stopSimulation") {
+    setSimulationState(false);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (
+    event.ctrlKey &&
+    event.shiftKey &&
+    event.code === "KeyM"
+  ) {
+    event.preventDefault();
+
+    if (auth.currentUser?.uid === SIMULATION_ADMIN_UID) {
+      setSimulationState(true);
+    }
+  }
 });
