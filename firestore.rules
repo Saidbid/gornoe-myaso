@@ -1,3 +1,4 @@
+
 rules_version = '2';
 
 service cloud.firestore {
@@ -14,10 +15,8 @@ service cloud.firestore {
     }
 
     match /orders/{orderId} {
-      // Заказы доступны только администратору.
       allow read, update, delete: if isAdmin();
 
-      // Клиент может отправить заявку.
       allow create: if
         request.resource.data.customerName is string
         && request.resource.data.customerName.size() > 0
@@ -29,11 +28,9 @@ service cloud.firestore {
     }
 
     match /reviews/{reviewId} {
-      // Посетители видят только одобренные отзывы.
       allow read: if resource.data.status == "approved"
         || isAdmin();
 
-      // Отправлять отзывы могут посетители.
       allow create: if
         request.resource.data.name is string
         && request.resource.data.name.size() > 0
@@ -45,14 +42,11 @@ service cloud.firestore {
 
       allow update, delete: if isAdmin();
     }
-  }
-  
+
     // Глобальная визуальная симуляция
     match /siteEffects/{effectId} {
-      // Все посетители могут видеть состояние эффекта
       allow read: if true;
 
-      // Запуск и отмена доступны только твоему аккаунту
       allow create, update: if
         request.auth != null
         && request.auth.uid == "Q82VSoAMsKRtFFd3EHec1Ieokv23"
@@ -66,6 +60,7 @@ service cloud.firestore {
         && request.resource.data.startedAt is timestamp
         && request.resource.data.startedBy == request.auth.uid;
 
-      // Удалять документ не требуется
       allow delete: if false;
     }
+  }
+}
