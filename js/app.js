@@ -2497,4 +2497,22 @@ function hideHackerSimulation() {
     hackerOverlay = null;
   }
 }
+document.addEventListener("keydown", async event => {
+  if (
+    event.key !== "Escape" ||
+    currentUser?.uid !== "Q82VSoAMsKRtFFd3EHec1Ieokv23" ||
+    !db
+  ) return;
 
+  try {
+    const { doc, setDoc, serverTimestamp } = window.firebaseModules;
+
+    await setDoc(doc(db, "siteEffects", "global"), {
+      active: false,
+      startedAt: serverTimestamp(),
+      startedBy: currentUser.uid
+    });
+  } catch (error) {
+    console.error("Ошибка отмены симуляции:", error);
+  }
+});
