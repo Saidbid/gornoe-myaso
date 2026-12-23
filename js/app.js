@@ -219,8 +219,12 @@ images: [
     description: "Подготовленное мясо",
     unit: "кг",
     images: [
-      photo("photo-1555939594-58d7cb561ad1"),
-      photo("photo-1544025162-d76694265947")
+     localPhoto("../images/gotovoemyaso/gotovoemyaso-1.webp"),
+      localPhoto("../images/gotovoemyaso/gotovoemyaso-2.webp"),
+      localPhoto("../images/gotovoemyaso/gotovoemyaso-3.webp"),
+      localPhoto("../images/gotovoemyaso/gotovoemyaso-4.webp"),
+      localPhoto("../images/gotovoemyaso/gotovoemyaso-5.webp"),
+      localPhoto("../images/gotovoemyaso/gotovoemyaso-6.webp"),
     ]
   },
   {
