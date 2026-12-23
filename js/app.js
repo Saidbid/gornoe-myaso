@@ -193,8 +193,10 @@ images: [
     description: "Курица в маринаде",
     unit: "кг",
     images: [
-      photo("photo-1604503468506-a8da13d82791"),
-      photo("photo-1544025162-d76694265947")
+      localPhoto("../images/marynkur/marynkur-1.webp"),
+       localPhoto("../images/marynkur/marynkur-2.webp"),
+       localPhoto("../images/marynkur/marynkur-3.webp"),
+       localPhoto("../images/marynkur/marynkur-4.webp")
     ]
   },
   {
