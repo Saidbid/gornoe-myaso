@@ -167,8 +167,9 @@ images: [
     description: "Говядина в маринаде",
     unit: "кг",
     images: [
-      photo("photo-1544025162-d76694265947"),
-      photo("photo-1607623814075-e51df1bdc82f")
+     localPhoto("../images/maryngov/maryngov-1.webp"),
+      localPhoto("../images/maryngov/maryngov-2.webp"),
+      localPhoto("../images/maryngov/maryngov-3.webp")
     ]
   },
   {
