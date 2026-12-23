@@ -206,8 +206,10 @@ images: [
     description: "Подготовленный люля-кебаб",
     unit: "кг",
     images: [
-      photo("photo-1544025162-d76694265947"),
-      photo("photo-1555939594-58d7cb561ad1")
+      localPhoto("../images/lulya/lulya-1.webp"),
+       localPhoto("../images/lulya/lulya-2.webp"),
+      localPhoto("../images/lulya/lulya-3.webp"),
+      localPhoto("../images/lulya/lulya-4.webp")
     ]
   },
   {
