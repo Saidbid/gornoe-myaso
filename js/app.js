@@ -179,8 +179,11 @@ images: [
     description: "Баранина в маринаде",
     unit: "кг",
     images: [
-      photo("photo-1544025162-d76694265947"),
-      photo("photo-1602470520998-f4a52199a3d6")
+      localPhoto("../images/baranmaryn/baranmaryn-1.jpg"),
+      localPhoto("../images/baranmaryn/baranmaryn-2.jpg"),
+      localPhoto("../images/baranmaryn/baranmaryn-3.jpg"),
+      localPhoto("../images/baranmaryn/baranmaryn-4.jpg"),
+      localPhoto("../images/baranmaryn/baranmaryn-5.webp"),
     ]
   },
   {
